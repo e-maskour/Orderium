@@ -1,13 +1,14 @@
 import { useState } from 'react';
 import type { LucideIcon } from 'lucide-react';
 import { resolveMediaUrl } from '../../lib/media';
+import { getInitials, getSwatch } from '../../lib/swatch';
 
 export interface PosFilterOption {
   id: number;
   name: string;
   /**
    * Media reference for the tile thumbnail — `imageUrl` for categories,
-   * `logoUrl` for brands. Falls back to the axis icon when absent.
+   * `logoUrl` for brands. Falls back to a coloured monogram when absent.
    */
   imageUrl?: string | null;
 }
@@ -23,23 +24,28 @@ interface PosFilterRailProps {
   allLabel: string;
 }
 
-/** Thumbnail that degrades to the axis icon when there is no image, or it fails to load. */
-function TileThumb({
-  src,
-  alt,
-  icon: Icon,
-}: {
-  src?: string | null;
-  alt: string;
-  icon: LucideIcon;
-}) {
+/**
+ * Thumbnail that degrades to a coloured monogram when there is no image, or it
+ * fails to load. The colour is stable per id, so each tile is recognisable.
+ */
+function TileThumb({ id, src, alt }: { id: number; src?: string | null; alt: string }) {
   const [failed, setFailed] = useState(false);
   const resolved = resolveMediaUrl(src);
 
   if (!resolved || failed) {
+    const swatch = getSwatch(id);
     return (
-      <span className="pos-rail__thumb pos-rail__thumb--placeholder" role="img" aria-label={alt}>
-        <Icon aria-hidden="true" />
+      <span
+        className="pos-rail__thumb pos-rail__thumb--placeholder"
+        role="img"
+        aria-label={alt}
+        style={{
+          background: swatch.bg,
+          color: swatch.fg,
+          boxShadow: `inset 0 0 0 1px ${swatch.border}`,
+        }}
+      >
+        {getInitials(alt)}
       </span>
     );
   }
@@ -98,7 +104,7 @@ export function PosFilterRail({
             className={`pos-rail__tile has-thumb${selectedId === option.id ? ' is-active' : ''}`}
             title={option.name}
           >
-            <TileThumb src={option.imageUrl} alt={option.name} icon={Icon} />
+            <TileThumb id={option.id} src={option.imageUrl} alt={option.name} />
             <span className="pos-rail__tile-label">{option.name}</span>
           </button>
         ))}

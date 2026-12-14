@@ -70,7 +70,6 @@ body {
   line-height: 1.45;
   color: var(--c-text);
   direction: ${direction};
-  -webkit-font-smoothing: antialiased;
   -webkit-print-color-adjust: exact;
   print-color-adjust: exact;
 }
@@ -254,42 +253,47 @@ body {
   color: var(--c-muted);
 }
 
+/* Full grid on every cell: on paper each row must be traceable edge to edge. */
 table.data {
   width: 100%;
   border-collapse: collapse;
-  font-size: var(--fs-sm);
+  font-size: var(--fs-base);
   background: var(--c-surface);
-  border: 1px solid var(--c-border);
-  border-radius: var(--radius);
-  /* Required for the rounded corners to clip the header fill. */
-  overflow: hidden;
+  border: 1.5px solid var(--c-border);
 }
 
 table.data thead th {
-  padding: var(--sp-2) var(--sp-3);
+  padding: 6px var(--sp-2);
   background: var(--c-primary);
   color: #ffffff;
-  font-size: var(--fs-xs);
-  font-weight: 650;
+  font-size: var(--fs-sm);
+  font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.03em;
   text-align: start;
   white-space: nowrap;
+  border: 1px solid var(--c-border);
 }
 
 table.data tbody td {
-  padding: var(--sp-2) var(--sp-3);
-  border-top: 1px solid var(--c-border);
-  vertical-align: top;
+  padding: 6px var(--sp-2);
+  border: 1px solid var(--c-border);
+  vertical-align: middle;
+  color: var(--c-text-strong);
   font-variant-numeric: tabular-nums;
 }
+
+/* Each text cell takes the direction of its own content, so an Arabic product
+   name in a French report keeps its words and digits in the right order. */
+table.data tbody td.align-left { unicode-bidi: plaintext; }
 
 table.data tbody tr { break-inside: avoid; }
 
 table.data.zebra tbody tr:nth-child(even) { background: var(--c-surface-alt); }
 
 table.data tfoot td {
-  padding: var(--sp-2) var(--sp-3);
+  padding: 6px var(--sp-2);
+  border: 1px solid var(--c-border);
   border-top: 2px solid var(--c-primary);
   background: var(--c-surface-alt);
   font-weight: 700;

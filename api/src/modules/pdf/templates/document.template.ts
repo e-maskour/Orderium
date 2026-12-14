@@ -1,3 +1,5 @@
+import { PRINT_FONT_FAMILY } from './order-print.shared';
+
 interface HeaderTemplateData {
   companyName: string;
   companyLines: string[];
@@ -8,6 +10,8 @@ interface HeaderTemplateData {
   date: string;
   dueDate?: string;
   expirationDate?: string;
+  /** Overrides the "N°" label (e.g. "Commandes" when the value is a count). */
+  numberLabel?: string;
   lang?: 'fr' | 'ar';
 }
 
@@ -23,7 +27,7 @@ interface FooterTemplateData {
 export function renderHeaderTemplate(data: HeaderTemplateData): string {
   const isRTL = data.lang === 'ar';
   const L = {
-    num: isRTL ? 'رقم' : 'N°',
+    num: data.numberLabel ?? (isRTL ? 'رقم' : 'N°'),
     date: isRTL ? 'التاريخ' : 'Date',
     dueDate: isRTL ? 'الاستحقاق' : 'Échéance',
     validUntil: isRTL ? 'صالح حتى' : "Valide jusqu'au",
@@ -39,75 +43,75 @@ export function renderHeaderTemplate(data: HeaderTemplateData): string {
       * { margin: 0; padding: 0; box-sizing: border-box; }
       html, body {
         width: 100%; height: 100%; margin: 0; padding: 0;
-        font-family: "Noto Sans", "Noto Sans Arabic", "Helvetica Neue", Arial, sans-serif;
-        -webkit-font-smoothing: antialiased;
+        font-family: ${PRINT_FONT_FAMILY};
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
       }
       .hdr-wrap {
         width: 100%;
-        padding: 3mm 5mm 1mm 5mm;
-        font-size: 7pt;
-        color: #1A1A1A;
+        padding: 3mm 8mm 1mm 8mm;
+        font-size: 9pt;
+        color: #000000;
       }
       .hdr-inner {
         display: flex;
         justify-content: space-between;
         align-items: flex-start;
-        padding-bottom: 1.5mm;
-        border-bottom: 1.5pt solid #1B5E7B;
+        padding-bottom: 2mm;
+        border-bottom: 2pt solid #14264F;
       }
       /* Company side */
       .hdr-brand { display: flex; align-items: flex-start; gap: 2.5mm; max-width: 62%; }
       .hdr-logo {
         flex: none;
-        max-width: 22mm;
-        max-height: 14mm;
+        max-width: 26mm;
+        max-height: 16mm;
         object-fit: contain;
       }
       .hdr-company { min-width: 0; }
       .hdr-company-name {
-        font-size: 11pt;
+        font-size: 15pt;
         font-weight: 700;
-        color: #1B5E7B;
-        letter-spacing: 0.2pt;
+        color: #14264F;
         unicode-bidi: plaintext;
         text-align: start;
         line-height: 1.15;
       }
       .hdr-company-lines {
-        margin-top: 0.5mm;
-        font-size: 6pt;
+        margin-top: 0.8mm;
+        font-size: 8.5pt;
         line-height: 1.35;
-        color: #555555;
+        color: #222222;
         unicode-bidi: plaintext;
         text-align: start;
       }
       /* Document side */
       .hdr-doc { text-align: right; }
       .hdr-doc-label {
-        font-size: 11pt;
+        font-size: 15pt;
         font-weight: 700;
-        color: #1B5E7B;
-        letter-spacing: ${isRTL ? '0pt' : '0.6pt'};
+        color: #14264F;
+        letter-spacing: ${isRTL ? '0pt' : '0.4pt'};
         text-transform: ${isRTL ? 'none' : 'uppercase'};
         line-height: 1.15;
       }
       .hdr-doc-meta {
         margin-top: 1mm;
-        font-size: 6.5pt;
-        color: #555555;
-        line-height: 1.4;
+        font-size: 9.5pt;
+        color: #000000;
+        line-height: 1.45;
         direction: ${isRTL ? 'rtl' : 'ltr'};
         text-align: ${isRTL ? 'right' : 'right'};
       }
       .hdr-doc-meta .meta-label {
-        color: #888888;
-        font-size: 5.5pt;
+        color: #333333;
+        font-size: 8pt;
         text-transform: uppercase;
-        letter-spacing: 0.3pt;
       }
       .hdr-doc-meta .meta-value {
-        font-weight: 600;
-        color: #1A1A1A;
+        font-weight: 700;
+        font-size: 10.5pt;
+        color: #000000;
       }
     </style>
     <div class="hdr-wrap" dir="ltr">
@@ -147,24 +151,22 @@ export function renderFooterTemplate(data: FooterTemplateData): string {
       * { margin: 0; padding: 0; box-sizing: border-box; }
       html, body {
         width: 100%; height: 100%; margin: 0; padding: 0;
-        font-family: "Noto Sans", "Noto Sans Arabic", "Helvetica Neue", Arial, sans-serif;
-        -webkit-font-smoothing: antialiased;
+        font-family: ${PRINT_FONT_FAMILY};
       }
       .ftr-wrap {
         width: 100%;
-        padding: 0 5mm 1mm 5mm;
-        font-size: 6.5pt;
-        color: #888888;
+        padding: 0 8mm 1mm 8mm;
+        font-size: 8.5pt;
+        color: #222222;
       }
       .ftr-inner {
-        border-top: 0.5pt solid #E0E0E0;
+        border-top: 1pt solid #555555;
         padding-top: 1.5mm;
       }
       .ftr-legal {
-        font-weight: 600;
-        color: #555555;
-        font-size: 6pt;
-        letter-spacing: 0.2pt;
+        font-weight: 700;
+        color: #222222;
+        font-size: 8pt;
       }
       .ftr-bottom {
         display: flex;
@@ -174,11 +176,12 @@ export function renderFooterTemplate(data: FooterTemplateData): string {
       }
       .ftr-thanks {
         font-style: italic;
-        color: #888888;
+        color: #222222;
       }
       .ftr-page {
-        font-weight: 600;
-        color: #555555;
+        font-weight: 700;
+        font-size: 9.5pt;
+        color: #000000;
       }
     </style>
     <div class="ftr-wrap" dir="${isRTL ? 'rtl' : 'ltr'}">

@@ -91,30 +91,30 @@ export function renderHeader(
   );
 
   const companyBlock = joinHtml([
-    `<div style="font-size:${px('11px', 'var(--fs-md)')};font-weight:700;color:${theme.textStrong};letter-spacing:-0.01em;">
+    `<div style="font-size:${px('18px', 'var(--fs-lg)')};font-weight:700;color:${theme.primary};">
        ${escapeHtml(branding.companyName)}
      </div>`,
     when(
       branding.tagline,
       () =>
-        `<div style="font-size:${px('8px', 'var(--fs-xs)')};color:${theme.textMuted};">${escapeHtml(branding.tagline)}</div>`,
+        `<div style="font-size:${px('11.5px', 'var(--fs-sm)')};color:${theme.textBase};">${escapeHtml(branding.tagline)}</div>`,
     ),
     when(
       addressLine,
       () =>
-        `<div style="font-size:${px('8px', 'var(--fs-xs)')};color:${theme.textMuted};margin-top:2px;">${escapeHtml(addressLine)}</div>`,
+        `<div style="font-size:${px('11.5px', 'var(--fs-sm)')};color:${theme.textBase};margin-top:2px;">${escapeHtml(addressLine)}</div>`,
     ),
     when(
       contactLine,
       () =>
-        `<div style="font-size:${px('8px', 'var(--fs-xs)')};color:${theme.textMuted};">${escapeHtml(contactLine)}</div>`,
+        `<div style="font-size:${px('11.5px', 'var(--fs-sm)')};color:${theme.textBase};">${escapeHtml(contactLine)}</div>`,
     ),
   ]);
 
   const identifiersBlock = when(
     identifierLines.length > 0,
     () => `
-      <div style="text-align:end;font-size:${px('8px', 'var(--fs-xs)')};color:${theme.textMuted};line-height:1.5;">
+      <div style="text-align:end;font-size:${px('11.5px', 'var(--fs-sm)')};color:${theme.textBase};line-height:1.5;">
         ${identifierLines.map((line) => `<div>${escapeHtml(line)}</div>`).join('')}
       </div>`,
   );
@@ -145,7 +145,7 @@ export function renderHeader(
       print-color-adjust:exact;
     ">
       ${inner}
-      <div style="margin-top:6px;border-bottom:1px solid ${theme.border};"></div>
+      <div style="margin-top:6px;border-bottom:2px solid ${theme.primary};"></div>
     </div>`;
 }
 

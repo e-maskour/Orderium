@@ -115,26 +115,31 @@ export interface ResolvedBranding extends Omit<CompanyBranding, 'theme'> {
 }
 
 /**
- * Modern, neutral default palette. Slate neutrals with an indigo brand accent —
- * high contrast in print, no reliance on colour alone to convey meaning.
+ * Print-first default palette: near-black ink, a navy brand colour shared with
+ * the other Marnova documents, and a dark grid so table rows stay readable on
+ * paper and photocopies. Meaning is never carried by colour alone.
  */
 export const DEFAULT_REPORT_THEME: ReportTheme = {
-  primary: '#2563eb',
-  primaryDark: '#1e3a8a',
-  accent: '#0ea5e9',
-  textStrong: '#0f172a',
-  textBase: '#334155',
-  textMuted: '#64748b',
-  border: '#e2e8f0',
+  primary: '#14264f',
+  primaryDark: '#0b1736',
+  accent: '#b8872b',
+  textStrong: '#000000',
+  textBase: '#111111',
+  textMuted: '#333333',
+  border: '#6b6b6b',
   surface: '#ffffff',
-  surfaceAlt: '#f8fafc',
+  surfaceAlt: '#f2f2f2',
   background: '#ffffff',
-  positive: '#047857',
-  negative: '#b91c1c',
+  positive: '#04613f',
+  negative: '#a01818',
+  // Atkinson Hyperlegible is drawn for low-vision readability; Noto Sans
+  // Arabic covers RTL text that Atkinson lacks.
   fontFamily:
-    "'Inter', 'Helvetica Neue', Helvetica, Arial, 'Noto Sans', 'Noto Sans Arabic', sans-serif",
-  baseFontSizePt: 9,
-  radiusPx: 8,
+    "'Atkinson Hyperlegible', 'Noto Sans Arabic', 'Helvetica Neue', Arial, sans-serif",
+  fontUrl:
+    'https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Noto+Sans+Arabic:wght@400;700&display=block',
+  baseFontSizePt: 10.5,
+  radiusPx: 4,
 };
 
 /** Merges tenant theme overrides over the defaults. */
