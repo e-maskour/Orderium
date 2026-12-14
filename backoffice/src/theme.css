@@ -3529,12 +3529,10 @@ input[type='number'] {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    color: #94a3b8;
-}
-
-.pos-rail__thumb--placeholder svg {
-    width: 1rem;
-    height: 1rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    line-height: 1;
 }
 
 /* Keep the thumbnail legible once the tile inverts to the accent colour. */
@@ -3544,7 +3542,8 @@ input[type='number'] {
 }
 
 .pos-rail__tile.is-active .pos-rail__thumb--placeholder {
-    color: #235ae4;
+    /* Keep the swatch colours, just lift it off the blue tile with a white ring. */
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.95) !important;
 }
 
 .pos-rail__tile:hover:not(.is-active) {

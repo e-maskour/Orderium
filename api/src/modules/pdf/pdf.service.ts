@@ -118,7 +118,7 @@ export class PDFService implements OnModuleDestroy {
   /** PDF buffer TTL in Redis: 5 minutes */
   private static readonly PDF_CACHE_TTL_MS = 5 * 60 * 1000;
   /** Bump whenever a PDF template/layout changes so stale cached PDFs are bypassed. */
-  private static readonly PDF_CACHE_VERSION = 'v6';
+  private static readonly PDF_CACHE_VERSION = 'v7';
 
   constructor(
     private readonly tenantConnService: TenantConnectionService,
@@ -356,6 +356,7 @@ export class PDFService implements OnModuleDestroy {
         documentLabel:
           lang === 'ar' ? 'ملخص الطلبات' : 'RÉCAPITULATIF DE COMMANDES',
         documentNumber: String(summary.orderCount),
+        numberLabel: lang === 'ar' ? 'عدد الطلبات' : 'Commandes',
         date: formatDate(new Date()),
         lang,
       });

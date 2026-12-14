@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useQuery, useMutation, useQueryClient, keepPreviousData } from '@tanstack/react-query';
 import { AdminLayout } from '../components/AdminLayout';
 import { ImageUpload } from '../components/ImageUpload';
+import { getInitials, getSwatch } from '../lib/swatch';
 import { PageHeader } from '../components/PageHeader';
 import {
   FolderTree,
@@ -12,7 +13,6 @@ import {
   ChevronDown,
   Search,
   X,
-  Image as ImageIcon,
 } from 'lucide-react';
 import {
   categoriesService,
@@ -277,19 +277,26 @@ export default function Categories() {
             />
           ) : (
             <div
+              role="img"
+              aria-label={category.name}
               style={{
                 width: '2rem',
                 height: '2rem',
                 borderRadius: '0.375rem',
-                background: '#f1f5f9',
+                background: getSwatch(category.id).bg,
+                color: getSwatch(category.id).fg,
+                boxShadow: `inset 0 0 0 1px ${getSwatch(category.id).border}`,
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
                 flexShrink: 0,
+                fontSize: '0.75rem',
+                fontWeight: 700,
+                letterSpacing: '0.02em',
+                opacity: category.isActive ? 1 : 0.55,
               }}
-              title={t('categoryImage')}
             >
-              <ImageIcon style={{ width: '1rem', height: '1rem', color: '#94a3b8' }} />
+              {getInitials(category.name)}
             </div>
           )}
 

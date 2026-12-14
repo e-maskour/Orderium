@@ -8,6 +8,7 @@ import { Button } from 'primereact/button';
 import { Dialog } from 'primereact/dialog';
 import { AdminLayout } from '../components/AdminLayout';
 import { ImageUpload } from '../components/ImageUpload';
+import { getSwatch } from '../lib/swatch';
 import { PageHeader } from '../components/PageHeader';
 import { brandsService, Brand, CreateBrandDTO, UpdateBrandDTO } from '../modules/brands';
 import { useLanguage } from '../context/LanguageContext';
@@ -337,22 +338,15 @@ export default function Brands() {
                       style={{
                         width: '3rem',
                         height: '3rem',
-                        background: brand.logoUrl
-                          ? '#ffffff'
-                          : brand.isActive
-                            ? 'linear-gradient(135deg, #235ae4, #1a47b8)'
-                            : 'linear-gradient(135deg, #94a3b8, #64748b)',
-                        border: brand.logoUrl ? '1px solid #e2e8f0' : 'none',
+                        background: brand.logoUrl ? '#ffffff' : getSwatch(brand.id).bg,
+                        border: `1px solid ${brand.logoUrl ? '#e2e8f0' : getSwatch(brand.id).border}`,
+                        opacity: !brand.logoUrl && !brand.isActive ? 0.55 : 1,
                         borderRadius: '0.75rem',
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
                         flexShrink: 0,
                         overflow: 'hidden',
-                        boxShadow:
-                          !brand.logoUrl && brand.isActive
-                            ? '0 4px 12px rgba(35, 90, 228, 0.25)'
-                            : 'none',
                       }}
                     >
                       {brand.logoUrl ? (
@@ -362,7 +356,14 @@ export default function Brands() {
                           style={{ width: '100%', height: '100%', objectFit: 'contain' }}
                         />
                       ) : (
-                        <span style={{ color: '#ffffff', fontWeight: 600, fontSize: '0.9375rem' }}>
+                        <span
+                          style={{
+                            color: getSwatch(brand.id).fg,
+                            fontWeight: 700,
+                            fontSize: '0.9375rem',
+                            letterSpacing: '0.02em',
+                          }}
+                        >
                           {brand.initials}
                         </span>
                       )}

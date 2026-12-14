@@ -12,6 +12,7 @@ import {
   formatAmount,
   formatQuantity,
 } from '../../../common/utils/french-format';
+import { PRINT_FONT_FAMILY, PRINT_FONTS_LINK } from './order-print.shared';
 
 export interface OrdersMergeItem {
   productId?: number | null;
@@ -117,10 +118,11 @@ export function renderOrdersMergeTemplate(
               <td class="col-desc bidi">${esc(line.description)}</td>
               <td class="col-num col-total">${qty(line.quantity)}</td>
               <td class="col-num">${line.orderCount}</td>
+              <td class="col-check"><span class="check-box"></span></td>
             </tr>`,
           )
           .join('')
-      : `<tr><td class="col-empty" colspan="4">${L.noItems}</td></tr>`;
+      : `<tr><td class="col-empty" colspan="5">${L.noItems}</td></tr>`;
 
     return `
       <section class="order-block">
@@ -134,6 +136,7 @@ export function renderOrdersMergeTemplate(
               <th class="col-desc">${L.designation}</th>
               <th class="col-num">${L.totalQty}</th>
               <th class="col-num">${L.ordersColumn}</th>
+              <th class="col-check">✓</th>
             </tr>
           </thead>
           <tbody>${rowsHtml}</tbody>
@@ -192,70 +195,72 @@ export function renderOrdersMergeTemplate(
     <html lang="${isRTL ? 'ar' : 'fr'}" dir="${isRTL ? 'rtl' : 'ltr'}">
       <head>
         <meta charset="UTF-8" />
+        ${PRINT_FONTS_LINK}
         <style>
-          @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;600;700&family=Noto+Sans:ital,wght@0,400;0,600;0,700;1,400&display=block');
-
+          /* Print-first: black ink, >= 10pt text, a full grid on every
+             table so each row stays readable on paper and photocopies. */
           :root {
-            --accent: #1B5E7B;
-            --accent-light: #E8F0F4;
-            --text-primary: #1A1A1A;
-            --text-secondary: #555555;
-            --text-muted: #888888;
-            --border: #E0E0E0;
-            --border-light: #EEEEEE;
-            --bg-alt: #F7F8FA;
-            --white: #FFFFFF;
+            --ink: #000000;
+            --ink-soft: #222222;
+            --accent: #14264F;
+            --grid: #555555;
+            --head-bg: #14264F;
+            --row-alt: #F2F2F2;
+            --band-bg: #E9EDF5;
           }
 
           * { box-sizing: border-box; margin: 0; padding: 0; }
 
           body {
-            font-family: "Noto Sans", "Noto Sans Arabic", "Helvetica Neue", Arial, sans-serif;
-            background: var(--white);
+            font-family: ${PRINT_FONT_FAMILY};
+            background: #FFFFFF;
             width: 100%;
-            font-size: 9pt;
-            color: var(--text-primary);
-            line-height: 1.45;
-            -webkit-font-smoothing: antialiased;
+            font-size: 11pt;
+            color: var(--ink);
+            line-height: 1.35;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
           }
 
           .bidi { unicode-bidi: plaintext; text-align: start; }
 
           /* ── One block per order ─────────────────────────────────── */
-          .order-block {
-            margin-bottom: 6mm;
-            break-inside: avoid;
-            page-break-inside: avoid;
-          }
+          .order-block { margin-bottom: 6mm; }
 
           .order-head {
             display: flex;
             align-items: baseline;
             gap: 4mm;
-            padding: 2mm 3mm;
-            background: var(--accent-light);
-            border-${isRTL ? 'right' : 'left'}: 2.5pt solid var(--accent);
-            border-radius: ${isRTL ? '0 2pt 2pt 0' : '2pt 0 0 2pt'};
+            padding: 2.2mm 3mm;
+            background: var(--band-bg);
+            border: 1pt solid var(--grid);
+            border-${isRTL ? 'right' : 'left'}: 4pt solid var(--accent);
+            border-bottom: none;
+            break-after: avoid;
+            page-break-after: avoid;
           }
 
           .order-number {
             font-weight: 700;
-            font-size: 10pt;
+            font-size: 13pt;
             color: var(--accent);
             white-space: nowrap;
           }
 
           .order-partner {
             flex: 1;
-            color: var(--text-secondary);
+            font-size: 11.5pt;
+            font-weight: 700;
+            color: var(--ink);
             overflow-wrap: anywhere;
           }
 
-          .order-partner-label {
-            color: var(--text-muted);
-            font-size: 7.5pt;
+          .order-partner-label,
+          .order-total-label {
+            color: var(--ink-soft);
+            font-size: 9pt;
+            font-weight: 400;
             text-transform: uppercase;
-            letter-spacing: 0.3pt;
           }
 
           .order-total {
@@ -263,102 +268,123 @@ export function renderOrdersMergeTemplate(
             text-align: ${isRTL ? 'left' : 'right'};
           }
 
-          .order-total-label {
-            color: var(--text-muted);
-            font-size: 7.5pt;
-            text-transform: uppercase;
-            letter-spacing: 0.3pt;
-            margin-${isRTL ? 'left' : 'right'}: 1.5mm;
-          }
+          .order-total-label { margin-${isRTL ? 'left' : 'right'}: 1.5mm; }
 
           .order-total-value {
             font-weight: 700;
-            font-size: 10pt;
-            color: var(--text-primary);
+            font-size: 13pt;
+            color: var(--ink);
           }
 
-          /* ── Item table ──────────────────────────────────────────── */
+          /* ── Item table: full grid, header repeated on every page ── */
           .items-table {
             width: 100%;
             border-collapse: collapse;
-            margin-top: 1.5mm;
+            border: 1pt solid var(--grid);
           }
 
+          .items-table thead { display: table-header-group; }
+
           .items-table thead th {
-            background: var(--bg-alt);
-            color: var(--text-secondary);
-            font-size: 7.5pt;
-            font-weight: 600;
+            background: var(--head-bg);
+            color: #FFFFFF;
+            font-size: 10pt;
+            font-weight: 700;
             text-transform: uppercase;
-            letter-spacing: 0.3pt;
-            padding: 1.5mm 2mm;
-            border-bottom: 0.5pt solid var(--border);
+            padding: 2mm 2.5mm;
+            border: 1pt solid var(--grid);
             text-align: ${isRTL ? 'right' : 'left'};
           }
 
-          .items-table tbody td {
-            padding: 1.2mm 2mm;
-            border-bottom: 0.5pt solid var(--border-light);
-            vertical-align: top;
+          .items-table tbody tr {
+            break-inside: avoid;
+            page-break-inside: avoid;
           }
 
-          .items-table tbody tr:last-child td { border-bottom: none; }
+          .items-table tbody tr:nth-child(even) td { background: var(--row-alt); }
+
+          .items-table tbody td {
+            padding: 2mm 2.5mm;
+            border: 0.75pt solid var(--grid);
+            vertical-align: middle;
+            font-size: 11pt;
+          }
 
           .col-idx {
-            width: 8mm;
-            color: var(--text-muted);
-            text-align: ${isRTL ? 'right' : 'left'} !important;
+            width: 10mm;
+            font-weight: 700;
+            text-align: center !important;
           }
 
-          .col-desc { overflow-wrap: anywhere; }
+          .col-desc {
+            font-weight: 700;
+            font-size: 11.5pt !important;
+            overflow-wrap: anywhere;
+          }
 
           .col-num {
-            width: 22mm;
+            width: 26mm;
             text-align: ${isRTL ? 'left' : 'right'} !important;
             white-space: nowrap;
+            font-variant-numeric: tabular-nums;
           }
 
-          .col-total { font-weight: 600; }
+          .col-total { font-weight: 700; font-size: 12.5pt !important; }
+
+          /* Empty box the picker ticks once the line is collected. */
+          .col-check { width: 12mm; text-align: center !important; }
+          .check-box {
+            display: inline-block;
+            width: 5mm;
+            height: 5mm;
+            border: 1.2pt solid var(--ink);
+            border-radius: 1pt;
+            vertical-align: middle;
+          }
 
           .col-empty {
             text-align: center !important;
-            color: var(--text-muted);
+            color: var(--ink-soft);
             font-style: italic;
-            padding: 2mm;
+            padding: 3mm;
           }
 
           /* ── Grand summary ───────────────────────────────────────── */
           .summary {
-            margin-top: 4mm;
-            border-top: 1pt solid var(--accent);
-            padding-top: 2.5mm;
+            margin-top: 5mm;
+            margin-${isRTL ? 'right' : 'left'}: auto;
+            width: 60%;
+            border: 1pt solid var(--grid);
             break-inside: avoid;
             page-break-inside: avoid;
           }
 
           .summary-title {
-            font-size: 8pt;
+            background: var(--head-bg);
+            color: #FFFFFF;
+            font-size: 10pt;
             font-weight: 700;
             text-transform: uppercase;
-            letter-spacing: 0.5pt;
-            color: var(--accent);
-            margin-bottom: 1.5mm;
+            padding: 1.8mm 3mm;
           }
 
           .summary-row {
             display: flex;
             justify-content: space-between;
-            padding: 1mm 0;
-            color: var(--text-secondary);
+            padding: 1.8mm 3mm;
+            font-size: 11pt;
+            border-top: 0.75pt solid var(--grid);
+          }
+
+          .summary-row span:last-child {
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
           }
 
           .summary-row.grand {
-            border-top: 0.5pt solid var(--border);
-            margin-top: 1mm;
-            padding-top: 2mm;
-            font-size: 11pt;
+            background: var(--band-bg);
+            font-size: 13pt;
             font-weight: 700;
-            color: var(--text-primary);
           }
         </style>
       </head>

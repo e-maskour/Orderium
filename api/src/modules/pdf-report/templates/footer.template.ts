@@ -65,8 +65,8 @@ export function renderFooter(
       box-sizing:border-box;
       padding:0 12mm;
       font-family:${theme.fontFamily};
-      font-size:7.5px;
-      color:${theme.textMuted};
+      font-size:11px;
+      color:${theme.textBase};
       -webkit-print-color-adjust:exact;
       print-color-adjust:exact;
     ">

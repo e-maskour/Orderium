@@ -46,7 +46,9 @@ export interface DeliveryNoteTemplateData extends Omit<
 
 const NAVY = '#14264f';
 const GOLD = '#b8872b';
-const MUTED = '#555';
+const MUTED = '#333';
+/** Table grid — dark enough to survive printing and photocopies. */
+const GRID = '#6b6b6b';
 const RULE = '#e4e0d6';
 
 /**
@@ -204,30 +206,29 @@ export function renderDeliveryNoteTemplate(
     .pay-hint { font-size: 8.5px; line-height: 1.25; opacity: .9; }
 
     /* ── Items ────────────────────────────── */
-    table.items { width: 100%; border-collapse: separate; border-spacing: 0; }
+    table.items { width: 100%; border-collapse: collapse; border: 1px solid ${GRID}; }
     table.items thead { display: table-header-group; }
     table.items th {
-      background: ${NAVY}; color: #fff; font-weight: 700; font-size: 8.5px;
-      letter-spacing: .1em; padding: 4px 8px; text-align: start;
+      background: ${NAVY}; color: #fff; font-weight: 700; font-size: 9.5px;
+      letter-spacing: .06em; padding: 4px 8px; text-align: start;
+      border: 1px solid ${GRID};
     }
-    table.items th:first-child { border-start-start-radius: 4px; }
-    table.items th:last-child { border-start-end-radius: 4px; }
     table.items th.c-qty { text-align: center; }
     table.items th.c-num { text-align: end; }
     table.items tr { break-inside: avoid; page-break-inside: avoid; }
-    table.items td { padding: 3.5px 8px; border-bottom: 1px solid ${RULE}; vertical-align: middle; }
-    table.items tr.alt td { background: #faf9f6; }
+    table.items td { padding: 4px 8px; border: 1px solid ${GRID}; vertical-align: middle; }
+    table.items tr.alt td { background: #f3f3f3; }
     .c-qty { width: 46px; text-align: center; }
     .c-num { text-align: end; white-space: nowrap; font-variant-numeric: tabular-nums; }
     td.c-num { width: 72px; }
-    .it-name { font-weight: 700; font-size: 10.5px; line-height: 1.2; }
-    .it-sub { font-size: 8.5px; color: #777; margin-top: 1px; }
+    .it-name { font-weight: 700; font-size: 11px; line-height: 1.2; color: #000; }
+    .it-sub { font-size: 9px; color: #333; margin-top: 1px; }
     .qty-chip {
       display: block; font-weight: 700; font-size: 11.5px; line-height: 1; color: ${NAVY};
       background: #eef1f7; border-radius: 3px; padding: 2px 0;
     }
-    .it-price { font-size: 10px; color: #333; }
-    .it-total { font-weight: 700; font-size: 10.5px; }
+    .it-price { font-size: 10.5px; color: #000; }
+    .it-total { font-weight: 700; font-size: 11px; color: #000; }
     .summary { display: flex; justify-content: space-between; padding: 4px 8px 0; font-size: 9px; color: ${MUTED}; }
 
     /* ── Totals ───────────────────────────── */
@@ -252,7 +253,7 @@ export function renderDeliveryNoteTemplate(
     .ftr-txt { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
     .thanks { font-weight: 700; font-size: 11px; color: ${GOLD}; }
     .ftr-line { font-size: 9px; line-height: 1.3; color: ${MUTED}; }
-    .ftr-legal { font-size: 8px; color: #888; }
+    .ftr-legal { font-size: 8.5px; color: #333; }
     .barcode { display: flex; flex-direction: column; align-items: center; gap: 2px; flex: none; }
     .barcode svg { display: block; }
     .barcode-txt { font: 400 8.5px/1 ${PRINT_MONO_FAMILY}; color: #333; letter-spacing: .2em; }
@@ -382,7 +383,7 @@ export function renderDeliveryNoteTemplate(
 /** Playwright footer: page counter only (the rest of the footer is in-flow). */
 export function renderDeliveryNotePageFooter(lang: 'fr' | 'ar'): string {
   const page = lang === 'ar' ? 'صفحة' : 'Page';
-  return `<div style="width:100%;padding:0 8mm 3mm;font-family:Helvetica,Arial,sans-serif;font-size:8px;color:#777;text-align:${lang === 'ar' ? 'left' : 'right'};">
+  return `<div style="width:100%;padding:0 8mm 3mm;font-family:Helvetica,Arial,sans-serif;font-size:9px;color:#222;text-align:${lang === 'ar' ? 'left' : 'right'};">
     ${page} <span class="pageNumber"></span> / <span class="totalPages"></span>
   </div>`;
 }
